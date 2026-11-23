@@ -1,0 +1,24 @@
+.tg-wrap{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;animation:tg-fade .6s ease 6.4s forwards}
+.tg-leaf{position:absolute;top:-10%;font-size:1.6rem;animation:tg-fall linear forwards;opacity:.9}
+@keyframes tg-fall{to{transform:translate3d(var(--dx),115vh,0) rotate(var(--rot))}}
+.tg-stage{position:absolute;top:11%;left:50%;transform:translateX(-50%);width:min(92vw,600px);display:flex;flex-direction:column;align-items:center;
+pointer-events:auto;cursor:pointer;animation:tg-fade .6s ease 5.8s forwards}
+.tg-hero{font-size:clamp(4.5rem,14vw,7.5rem);line-height:1;filter:drop-shadow(0 8px 12px rgba(0,0,0,.3));animation:tg-zoom .9s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes tg-zoom{from{opacity:0;transform:scale(.05) rotate(-25deg)}60%{opacity:1}to{opacity:1;transform:scale(1) rotate(0)}}
+.tg-card{position:relative;width:100%;margin-top:-.4rem;padding:1.5rem 3rem 1.9rem;
+color:var(--ink);text-align:center;isolation:isolate;
+font:400 clamp(1.6rem,5vw,2.6rem)/1.1 "Kaushan Script","Brush Script MT",cursive;
+filter:drop-shadow(0 8px 14px rgba(0,0,0,.28))}
+.tg-card::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--brush);
+-webkit-mask:url(assets/brush.svg) center/100% 100% no-repeat;mask:url(assets/brush.svg) center/100% 100% no-repeat;
+animation:tg-paint .8s cubic-bezier(.5,0,.2,1) .8s both}
+.tg-card span.tg-t{display:block;white-space:nowrap;animation:tg-ink .5s ease 1.35s both}
+.tg-card small{display:block;margin-top:.2rem;font:600 clamp(1.05rem,2.8vw,1.3rem) "Newsreader",serif;font-style:italic;animation:tg-ink .5s ease 1.7s both}
+.tg-thanksgiving .tg-card{--brush:#f2a93b;--ink:#4a2008}
+.tg-christmas .tg-card{--brush:#c0392b;--ink:#fff}
+.tg-newyear .tg-card{--brush:#1b1b3a;--ink:#ffd86b}
+@keyframes tg-paint{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes tg-ink{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes tg-fade{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tg-leaf{display:none}.tg-hero{animation:none}}
+.tg-christmas .tg-leaf{font-size:1.4rem}
