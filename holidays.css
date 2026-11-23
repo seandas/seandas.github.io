@@ -1,24 +1,711 @@
-.tg-wrap{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;animation:tg-fade .6s ease 6.4s forwards}
-.tg-leaf{position:absolute;top:-10%;font-size:1.6rem;animation:tg-fall linear forwards;opacity:.9}
-@keyframes tg-fall{to{transform:translate3d(var(--dx),115vh,0) rotate(var(--rot))}}
-.tg-stage{position:absolute;top:11%;left:50%;transform:translateX(-50%);width:min(92vw,600px);display:flex;flex-direction:column;align-items:center;
-pointer-events:auto;cursor:pointer;animation:tg-fade .6s ease 5.8s forwards}
-.tg-hero{font-size:clamp(4.5rem,14vw,7.5rem);line-height:1;filter:drop-shadow(0 8px 12px rgba(0,0,0,.3));animation:tg-zoom .9s cubic-bezier(.2,1.5,.4,1) both}
-@keyframes tg-zoom{from{opacity:0;transform:scale(.05) rotate(-25deg)}60%{opacity:1}to{opacity:1;transform:scale(1) rotate(0)}}
-.tg-card{position:relative;width:100%;margin-top:-.4rem;padding:1.5rem 3rem 1.9rem;
-color:var(--ink);text-align:center;isolation:isolate;
-font:400 clamp(1.6rem,5vw,2.6rem)/1.1 "Kaushan Script","Brush Script MT",cursive;
-filter:drop-shadow(0 8px 14px rgba(0,0,0,.28))}
-.tg-card::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--brush);
--webkit-mask:url(assets/brush.svg) center/100% 100% no-repeat;mask:url(assets/brush.svg) center/100% 100% no-repeat;
-animation:tg-paint .8s cubic-bezier(.5,0,.2,1) .8s both}
-.tg-card span.tg-t{display:block;white-space:nowrap;animation:tg-ink .5s ease 1.35s both}
-.tg-card small{display:block;margin-top:.2rem;font:600 clamp(1.05rem,2.8vw,1.3rem) "Newsreader",serif;font-style:italic;animation:tg-ink .5s ease 1.7s both}
-.tg-thanksgiving .tg-card{--brush:#f2a93b;--ink:#4a2008}
-.tg-christmas .tg-card{--brush:#c0392b;--ink:#fff}
-.tg-newyear .tg-card{--brush:#1b1b3a;--ink:#ffd86b}
-@keyframes tg-paint{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes tg-ink{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes tg-fade{from{opacity:1}to{opacity:0}}
-@media (prefers-reduced-motion:reduce){.tg-leaf{display:none}.tg-hero{animation:none}}
-.tg-christmas .tg-leaf{font-size:1.4rem}
+/* Seasonal Holiday Greetings: Thanksgiving, Christmas, New Year
+   Styles for the transient festive greetings. CSP-compliant, GPU-accelerated. */
+
+.tg-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tg-wrap.tg-closing {
+  opacity: 0 !important;
+}
+
+/* Atmospheric festive backdrop: lighter and softer so the portfolio is never blocked */
+.tg-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 0;
+  animation: tg-backdrop-in 0.35s ease forwards;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  will-change: opacity;
+}
+@keyframes tg-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tg-thanksgiving .tg-backdrop {
+  background: radial-gradient(circle at 50% 30%, rgba(55, 24, 6, 0.35) 0%, rgba(20, 8, 2, 0.58) 100%);
+}
+.tg-christmas .tg-backdrop {
+  background: radial-gradient(circle at 50% 30%, rgba(18, 38, 28, 0.38) 0%, rgba(6, 15, 10, 0.62) 100%);
+}
+.tg-newyear .tg-backdrop {
+  background: radial-gradient(circle at 50% 30%, rgba(22, 18, 48, 0.42) 0%, rgba(5, 5, 16, 0.68) 100%);
+}
+
+/* Floating Stage & Central Greeting Card: brisk, energetic entrance */
+.tg-stage {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 560px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform, opacity;
+  animation: tg-stage-enter 0.42s cubic-bezier(0.18, 1.25, 0.4, 1) both;
+}
+
+@keyframes tg-stage-enter {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(22px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+/* Floating Hero Emoji / Toasting Glasses */
+.tg-hero {
+  font-size: clamp(4.2rem, 12vw, 6.5rem);
+  line-height: 1;
+  margin-bottom: -0.2rem;
+  z-index: 2;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45));
+  animation: tg-hero-bounce 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both, tg-hero-float 2.5s ease-in-out 0.45s infinite alternate;
+  will-change: transform;
+}
+
+.tg-hero.tg-hero-toast {
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: tg-hero-bounce 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.tg-toast-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 168px;
+  height: 118px;
+  padding-bottom: 4px;
+}
+
+.tg-glass {
+  position: relative;
+  transform-origin: 50% 94%;
+  will-change: transform;
+}
+
+.tg-flute-svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+}
+
+.tg-glass-left {
+  animation: tg-toast-left 2.2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+.tg-glass-right {
+  animation: tg-toast-right 2.2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+@keyframes tg-toast-left {
+  0% {
+    transform: translateX(-18px) rotate(-16deg);
+  }
+  17% {
+    transform: translateX(11px) rotate(13deg);
+  }
+  24% {
+    transform: translateX(4px) rotate(4deg);
+  }
+  32% {
+    transform: translateX(8px) rotate(9deg);
+  }
+  44%, 74% {
+    transform: translateX(0px) rotate(0deg);
+  }
+  90%, 100% {
+    transform: translateX(-18px) rotate(-16deg);
+  }
+}
+
+@keyframes tg-toast-right {
+  0% {
+    transform: translateX(18px) rotate(16deg);
+  }
+  17% {
+    transform: translateX(-11px) rotate(-13deg);
+  }
+  24% {
+    transform: translateX(-4px) rotate(-4deg);
+  }
+  32% {
+    transform: translateX(-8px) rotate(-10deg);
+  }
+  44%, 74% {
+    transform: translateX(0px) rotate(0deg);
+  }
+  90%, 100% {
+    transform: translateX(18px) rotate(16deg);
+  }
+}
+
+/* BIG Fireworks Explosion Center on rim contact */
+.tg-clink-burst {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.tg-clink-flash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  margin-left: -26px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(254, 240, 138, 0.95) 25%, rgba(251, 191, 36, 0.7) 50%, rgba(244, 63, 94, 0) 75%);
+  box-shadow: 0 0 32px #ffd700, 0 0 60px rgba(251, 191, 36, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  animation: tg-clink-flash-anim 2.2s ease-out infinite;
+}
+
+@keyframes tg-clink-flash-anim {
+  0%, 15% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  17% {
+    transform: scale(2.0);
+    opacity: 1;
+  }
+  28% {
+    transform: scale(3.8);
+    opacity: 0.7;
+  }
+  42% {
+    transform: scale(5.2);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.tg-clink-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+  margin-left: -12px;
+  border-radius: 50%;
+  border: 2.5px solid #ffd700;
+  box-shadow: 0 0 14px #ffd700;
+  opacity: 0;
+  pointer-events: none;
+  animation: tg-clink-ring-anim 2.2s cubic-bezier(0.12, 0.8, 0.3, 1) infinite;
+}
+.tg-clink-ring-2 {
+  border-color: #38bdf8;
+  box-shadow: 0 0 16px #38bdf8;
+  animation-delay: 0.06s;
+}
+
+@keyframes tg-clink-ring-anim {
+  0%, 15% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  17% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  32% {
+    transform: scale(3.6);
+    opacity: 0.8;
+  }
+  48% {
+    transform: scale(6.4);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.tg-clink-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 2rem;
+  line-height: 1;
+  margin-top: -1rem;
+  margin-left: -1rem;
+  transform: scale(0);
+  filter: drop-shadow(0 0 10px #ffd700) drop-shadow(0 0 20px #fbbf24);
+  animation: tg-clink-star-anim 2.2s ease-out infinite;
+  pointer-events: none;
+}
+.tg-clink-star-2 {
+  font-size: 1.6rem;
+  margin-top: -2.1rem;
+  margin-left: 0.9rem;
+  animation-delay: 0.05s;
+}
+.tg-clink-star-3 {
+  font-size: 1.5rem;
+  margin-top: 0.4rem;
+  margin-left: -2.0rem;
+  animation-delay: 0.09s;
+}
+
+@keyframes tg-clink-star-anim {
+  0%, 15% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    transform: scale(1.6) rotate(25deg);
+    opacity: 1;
+  }
+  32% {
+    transform: scale(2.0) rotate(55deg);
+    opacity: 1;
+  }
+  48% {
+    transform: scale(0.9) rotate(80deg);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 32 Radial Firework Sparks from the clink blast */
+.tg-fw-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--sz, 6px);
+  height: var(--sz, 6px);
+  border-radius: 50%;
+  background: var(--sc, #ffd700);
+  box-shadow: 0 0 12px var(--sc, #ffd700), 0 0 22px var(--sc, #ffd700);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: tg-fw-spark-burst 2.2s cubic-bezier(0.12, 0.85, 0.32, 1) infinite;
+  animation-delay: var(--del, 0s);
+}
+
+@keyframes tg-fw-spark-burst {
+  0%, 15% {
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(0.2);
+    opacity: 0;
+  }
+  17% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(1.6);
+  }
+  26% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate3d(calc(var(--fx) * 0.5), calc(var(--fy) * 0.5), 0) scale(1.4);
+  }
+  38% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate3d(var(--fx), var(--fy), 0) scale(1.1);
+  }
+  48% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) translate3d(var(--fx), calc(var(--fy) + 10px), 0) scale(0.7);
+  }
+  58% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(var(--fx), calc(var(--fy) + 18px), 0) scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(var(--fx), calc(var(--fy) + 18px), 0) scale(0.2);
+  }
+}
+
+/* Bubbles rising inside champagne */
+.tg-bub {
+  animation: tg-bub-rise 1.5s ease-in-out infinite;
+}
+.tg-bub-2 {
+  animation-delay: 0.45s;
+  animation-duration: 1.7s;
+}
+.tg-bub-3 {
+  animation-delay: 0.85s;
+  animation-duration: 1.3s;
+}
+
+@keyframes tg-bub-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+}
+
+@keyframes tg-hero-bounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.25) translateY(-16px) rotate(-15deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) translateY(0) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes tg-hero-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+
+/* Greeting Card Banner */
+.tg-card {
+  position: relative;
+  width: 100%;
+  padding: 1.4rem 2.4rem 1.7rem;
+  color: var(--ink);
+  text-align: center;
+  isolation: isolate;
+  border-radius: 18px;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.35));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.tg-card:hover {
+  transform: scale(1.015);
+  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.42));
+}
+
+.tg-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--brush);
+  border-radius: inherit;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), var(--card-glow);
+  -webkit-mask: url(assets/brush.svg) center/100% 100% no-repeat;
+  mask: url(assets/brush.svg) center/100% 100% no-repeat;
+  animation: tg-paint 0.38s cubic-bezier(0.25, 0.8, 0.25, 1) 0.08s both;
+  will-change: clip-path;
+}
+
+@keyframes tg-paint {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* Card Typography */
+.tg-card span.tg-t {
+  display: block;
+  font: 400 clamp(1.8rem, 5.2vw, 2.7rem)/1.15 "Kaushan Script", "Brush Script MT", cursive;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  text-shadow: var(--title-shadow);
+  animation: tg-ink-up 0.3s ease 0.18s both;
+}
+
+.tg-card small {
+  display: block;
+  margin-top: 0.35rem;
+  font: 500 clamp(1.05rem, 2.6vw, 1.25rem)/1.35 "Newsreader", Georgia, serif;
+  font-style: italic;
+  opacity: 0.95;
+  letter-spacing: 0.01em;
+  animation: tg-ink-up 0.3s ease 0.26s both;
+}
+
+.tg-dismiss-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  font: 600 0.74rem var(--display, system-ui, sans-serif);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  animation: tg-fade-in 0.25s ease 0.4s forwards;
+  transition: opacity 0.2s, background 0.2s, transform 0.2s;
+}
+.tg-stage:hover .tg-dismiss-hint {
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+@keyframes tg-ink-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes tg-fade-in {
+  from { opacity: 0; }
+  to { opacity: 0.75; }
+}
+
+/* Theme color schemes & Holiday-specific message typography colors */
+.tg-thanksgiving .tg-card {
+  --brush: linear-gradient(135deg, #381404 0%, #662508 50%, #2e0f02 100%);
+  --ink: #fff7ed;
+  --title-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+  --card-glow: 0 0 32px rgba(245, 158, 11, 0.45), inset 0 0 0 1px rgba(245, 158, 11, 0.35);
+}
+.tg-thanksgiving .tg-tg-amber {
+  color: #fde047;
+  text-shadow: 0 0 16px rgba(253, 224, 71, 0.65), 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+.tg-thanksgiving .tg-tg-pumpkin {
+  color: #fb923c;
+  text-shadow: 0 0 16px rgba(251, 146, 60, 0.65), 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+.tg-thanksgiving .tg-card small {
+  color: #fed7aa;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.tg-christmas .tg-card {
+  --brush: linear-gradient(135deg, #180306 0%, #4a0c0e 50%, #150305 100%);
+  --ink: #ffffff;
+  --title-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+  --card-glow: 0 0 34px rgba(220, 38, 38, 0.45), 0 0 18px rgba(34, 197, 94, 0.32), inset 0 0 0 1px rgba(239, 68, 68, 0.45);
+}
+.tg-christmas .tg-xm-red {
+  color: #f87171;
+  text-shadow: 0 0 16px rgba(239, 68, 68, 0.85), 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+.tg-christmas .tg-xm-green {
+  color: #4ade80;
+  text-shadow: 0 0 16px rgba(34, 197, 94, 0.85), 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+.tg-christmas .tg-card small {
+  color: #fef08a; /* Warm candlelight gold */
+  text-shadow: 0 0 10px rgba(254, 240, 138, 0.55), 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.tg-newyear .tg-card {
+  --brush: linear-gradient(135deg, #070913 0%, #17153a 50%, #03050a 100%);
+  --ink: #ffd700;
+  --title-shadow: 0 0 16px rgba(255, 215, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.8);
+  --card-glow: 0 0 36px rgba(251, 191, 36, 0.45), inset 0 0 0 1px rgba(251, 191, 36, 0.5);
+}
+.tg-newyear .tg-ny-gold {
+  color: #ffd700;
+  text-shadow: 0 0 18px rgba(255, 215, 0, 0.85), 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+.tg-newyear .tg-ny-champagne {
+  color: #fffbeb;
+  text-shadow: 0 0 20px rgba(254, 243, 199, 0.75), 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+.tg-newyear .tg-card small {
+  color: #fef08a;
+  text-shadow: 0 0 12px rgba(254, 240, 138, 0.65), 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Realistic falling leaves & snowflakes (2-axis motion: fall + sway) */
+.tg-leaf {
+  position: absolute;
+  top: -60px;
+  pointer-events: none;
+  animation: tg-fall-down linear forwards;
+  will-change: transform, opacity;
+}
+.tg-leaf-inner {
+  display: inline-block;
+  font-size: var(--sz, 1.8rem);
+  line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+  animation: tg-sway ease-in-out infinite alternate;
+  animation-duration: var(--sway-dur, 2.5s);
+  will-change: transform;
+}
+.tg-snow .tg-leaf-inner {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.85)) drop-shadow(0 4px 12px rgba(186, 230, 253, 0.6));
+}
+.tg-fall-leaf .tg-leaf-inner {
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes tg-fall-down {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  12% {
+    opacity: var(--max-op, 0.9);
+  }
+  85% {
+    opacity: var(--max-op, 0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(112vh);
+  }
+}
+
+@keyframes tg-sway {
+  0% {
+    transform: translateX(calc(var(--sway-x, 35px) * -1)) rotate(calc(var(--rot, 35deg) * -1));
+  }
+  100% {
+    transform: translateX(var(--sway-x, 35px)) rotate(var(--rot, 35deg));
+  }
+}
+
+/* Pure CSS Flurry Snowflakes for Christmas Depth */
+.tg-flurry {
+  position: absolute;
+  top: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 40%, rgba(255, 255, 255, 0.2) 100%);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+  animation: tg-flurry-fall linear forwards;
+  will-change: transform, opacity;
+}
+@keyframes tg-flurry-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) translateX(0);
+  }
+  15% {
+    opacity: var(--op, 0.7);
+  }
+  85% {
+    opacity: var(--op, 0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(108vh) translateX(var(--drift, 40px));
+  }
+}
+
+/* Confetti Flutter & Ribbons (Thanksgiving & New Year) */
+.tg-conf {
+  position: absolute;
+  top: 18vh;
+  left: 50%;
+  width: var(--cw, 9px);
+  height: var(--ch, 16px);
+  border-radius: var(--cr, 2px);
+  opacity: 0;
+  pointer-events: none;
+  animation: tg-conf-burst cubic-bezier(0.14, 0.78, 0.35, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes tg-conf-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.3) rotate(0deg);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--cx), var(--cy), 0) scale(1) rotate(var(--rot));
+  }
+}
+
+/* Fireworks Displays (New Year) */
+.tg-spark {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sc, #ffd700);
+  box-shadow: 0 0 8px var(--sc, #ffd700);
+  pointer-events: none;
+  opacity: 0;
+  animation: tg-spark-burst cubic-bezier(0.12, 0.85, 0.32, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes tg-spark-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.2);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--fx), var(--fy), 0) scale(0.35);
+  }
+}
+
+/* Accessibility: prefers-reduced-motion disables particle movements and keeps card static */
+@media (prefers-reduced-motion: reduce) {
+  .tg-leaf,
+  .tg-flurry,
+  .tg-conf,
+  .tg-spark,
+  .tg-clink-burst {
+    display: none !important;
+  }
+  .tg-stage,
+  .tg-hero,
+  .tg-card::before,
+  .tg-card span.tg-t,
+  .tg-card small,
+  .tg-glass-left,
+  .tg-glass-right,
+  .tg-clink-flash,
+  .tg-clink-ring,
+  .tg-clink-star,
+  .tg-fw-spark,
+  .tg-bub {
+    animation: none !important;
+  }
+  .tg-glass-left,
+  .tg-glass-right {
+    transform: none !important;
+  }
+  .tg-backdrop {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

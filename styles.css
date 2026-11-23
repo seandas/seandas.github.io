@@ -1223,6 +1223,7 @@ li:has(.entry-icon-cert):hover .entry-icon-cert {
 .entry-icon-cert .tick { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .entry-icon:not(.entry-icon-cert) { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .entry-icon.entry-icon-solid { fill: var(--accent); stroke: none; }
+.entry-icon-current rect { stroke: var(--accent); }
 /* Current role: a soft pulsing glow */
 .entry-icon-current { animation: current-glow 2.6s ease-in-out infinite; }
 @keyframes current-glow {
