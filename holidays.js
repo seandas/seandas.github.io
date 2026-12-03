@@ -73,6 +73,17 @@
   }
   if (!pick) return;
 
+  // Lazy-load holiday styles and festive display font only when a holiday is active
+  var cssLink = document.createElement('link');
+  cssLink.rel = 'stylesheet';
+  cssLink.href = 'holidays.css?v=20261122cc';
+  document.head.appendChild(cssLink);
+
+  var fontLink = document.createElement('link');
+  fontLink.rel = 'stylesheet';
+  fontLink.href = 'https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap';
+  document.head.appendChild(fontLink);
+
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var wrap = document.createElement('div');
   wrap.className = 'tg-wrap tg-' + pick.id;
@@ -368,9 +379,18 @@
     remove();
   });
 
-  document.body.appendChild(wrap);
-  if (pickKey) set(pickKey);
+  var mounted = false;
+  function mount() {
+    if (mounted) return;
+    mounted = true;
+    document.body.appendChild(wrap);
+    if (pickKey) set(pickKey);
 
-  // Fast auto-dismiss after 2.8s so visitors never feel blocked
-  setTimeout(remove, 2800);
+    // Fast auto-dismiss after 2.8s so visitors never feel blocked
+    setTimeout(remove, 2800);
+  }
+
+  cssLink.addEventListener('load', mount, { once: true });
+  cssLink.addEventListener('error', mount, { once: true });
+  if (cssLink.sheet) mount();
 })();

@@ -1223,15 +1223,16 @@ li:has(.entry-icon-cert):hover .entry-icon-cert {
 .entry-icon-cert .tick { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .entry-icon:not(.entry-icon-cert) { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .entry-icon.entry-icon-solid { fill: var(--accent); stroke: none; }
-.entry-icon-current rect { stroke: var(--accent); }
-/* Current role: a soft pulsing glow */
+/* Current role: the icon turns green (same green as "Present") with a soft pulsing green glow */
+.entry-icon.entry-icon-current { --live: #1cb255; fill: var(--live); }
+.entry-icon-current rect { stroke: var(--live); }
 .entry-icon-current { animation: current-glow 2.6s ease-in-out infinite; }
 @keyframes current-glow {
-  0%, 100% { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--accent) 45%, transparent)); }
-  50% { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--accent) 90%, transparent)); }
+  0%, 100% { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--live) 45%, transparent)); }
+  50% { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--live) 90%, transparent)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .entry-icon-current { animation: none; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 70%, transparent)); }
+  .entry-icon-current { animation: none; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--live) 70%, transparent)); }
 }
 .timeline a.org {
   color: var(--accent);
